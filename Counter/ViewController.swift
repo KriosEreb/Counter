@@ -8,15 +8,18 @@
 import UIKit
 
 class ViewController: UIViewController {
+    
+    var count = 0
 
     @IBOutlet weak var counterLabel: UILabel!
     @IBOutlet weak var incrementButton: UIButton!
     override func viewDidLoad() {
         super.viewDidLoad()
-        counterLabel.text = "0"
+        counterLabel.text = "\(count)"
     }
     @IBAction func buttonDidTap(_ sender: Any) {
-        counterLabel.text = "\(Int(counterLabel.text!)! + 1)"
+        count += 1
+        counterLabel.text = "\(count)"
         
     }
 }
