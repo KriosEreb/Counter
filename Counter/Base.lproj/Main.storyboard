@@ -3,6 +3,7 @@
     <device id="retina6_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -17,42 +18,93 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00000" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="50" sizingRule="oversize" translatesAutoresizingMaskIntoConstraints="NO" id="A9c-Rl-f5M">
-                                <rect key="frame" x="20" y="134" width="400" height="664"/>
+                                <rect key="frame" x="20" y="10" width="400" height="619"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="100"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k8B-Gb-hk9">
-                                <rect key="frame" x="20" y="808" width="400" height="70"/>
-                                <color key="backgroundColor" systemColor="systemGreenColor"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LQE-sI-xW7">
+                                <rect key="frame" x="185" y="639" width="70" height="70"/>
+                                <color key="backgroundColor" systemColor="systemOrangeColor"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="70" id="r1w-34-n2b"/>
+                                    <constraint firstAttribute="width" secondItem="LQE-sI-xW7" secondAttribute="height" multiplier="1:1" id="QTZ-MB-UPk"/>
+                                    <constraint firstAttribute="height" constant="70" id="fcf-fT-5yV"/>
                                 </constraints>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="+">
-                                    <fontDescription key="titleFontDescription" name="ArialMT" family="Arial" pointSize="64"/>
+                                <buttonConfiguration key="configuration" style="plain" image="gobackward" catalog="system"/>
+                                <connections>
+                                    <action selector="buttonDidTap:" destination="BYZ-38-t0r" eventType="touchUpInside" id="CKr-Zq-fud"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hbR-VJ-J4z">
+                                <rect key="frame" x="20" y="639" width="155" height="70"/>
+                                <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="minus" catalog="system"/>
+                                <connections>
+                                    <action selector="buttonDidTap:" destination="BYZ-38-t0r" eventType="touchUpInside" id="31G-0k-mAk"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k8B-Gb-hk9">
+                                <rect key="frame" x="265" y="639" width="155" height="70"/>
+                                <color key="backgroundColor" systemColor="systemRedColor"/>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain">
+                                    <imageReference key="image" image="plus" catalog="system" variableValue="1"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="buttonDidTap:" destination="BYZ-38-t0r" eventType="touchUpInside" id="6kV-za-WEF"/>
                                 </connections>
                             </button>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dCj-E4-BUS">
+                                <rect key="frame" x="20" y="719" width="400" height="200"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="200" id="gzI-7b-odl"/>
+                                </constraints>
+                                <mutableString key="text">История изменений:
+[2026-04-13 5:18:23.541 AM]: значение изменено на +1
+[2026-04-13 5:18:30.991 AM]: значение изменено на +1
+[2026-04-13 5:18:32.479 AM]: значение сброшено
+[2026-04-13 5:18:36.359 AM]: значение изменено на +1
+[2026-04-13 5:18:39.158 AM]: значение изменено на -1
+[2026-04-13 5:18:40.742 AM]: значение сброшено</mutableString>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="k8B-Gb-hk9" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" constant="-10" id="IHC-mD-DOL"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="A9c-Rl-f5M" secondAttribute="trailing" constant="20" id="Nfq-a0-zLE"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="k8B-Gb-hk9" secondAttribute="trailing" constant="20" id="XVC-Yo-N2O"/>
-                            <constraint firstItem="A9c-Rl-f5M" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="10" id="ZgL-ed-cAf"/>
-                            <constraint firstItem="k8B-Gb-hk9" firstAttribute="top" secondItem="A9c-Rl-f5M" secondAttribute="bottom" constant="10" id="cuE-FA-57J"/>
-                            <constraint firstItem="A9c-Rl-f5M" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="xZd-vd-sXw"/>
-                            <constraint firstItem="k8B-Gb-hk9" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="zeu-dr-VbO"/>
+                            <constraint firstItem="k8B-Gb-hk9" firstAttribute="height" secondItem="hbR-VJ-J4z" secondAttribute="height" id="5Ti-kB-Bae"/>
+                            <constraint firstItem="A9c-Rl-f5M" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" constant="10" id="Cce-kq-SJX"/>
+                            <constraint firstItem="LQE-sI-xW7" firstAttribute="leading" secondItem="hbR-VJ-J4z" secondAttribute="trailing" constant="10" id="CvJ-ou-Q2b"/>
+                            <constraint firstItem="LQE-sI-xW7" firstAttribute="top" secondItem="A9c-Rl-f5M" secondAttribute="bottom" constant="10" id="Fbw-qI-z4G"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="k8B-Gb-hk9" secondAttribute="trailing" constant="20" id="LdE-g0-51u"/>
+                            <constraint firstItem="hbR-VJ-J4z" firstAttribute="centerY" secondItem="LQE-sI-xW7" secondAttribute="centerY" id="Q9m-kU-Flx"/>
+                            <constraint firstAttribute="bottom" secondItem="dCj-E4-BUS" secondAttribute="bottom" constant="37" id="QWd-bm-WVD"/>
+                            <constraint firstItem="dCj-E4-BUS" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="R9r-HB-rkG"/>
+                            <constraint firstItem="LQE-sI-xW7" firstAttribute="height" secondItem="hbR-VJ-J4z" secondAttribute="height" id="Vl6-YF-6zz"/>
+                            <constraint firstItem="k8B-Gb-hk9" firstAttribute="leading" secondItem="LQE-sI-xW7" secondAttribute="trailing" constant="10" id="aQa-YX-ucO"/>
+                            <constraint firstItem="dCj-E4-BUS" firstAttribute="top" secondItem="LQE-sI-xW7" secondAttribute="bottom" constant="10" id="adR-Te-7ho"/>
+                            <constraint firstItem="k8B-Gb-hk9" firstAttribute="centerY" secondItem="LQE-sI-xW7" secondAttribute="centerY" id="akx-KI-i1E"/>
+                            <constraint firstItem="A9c-Rl-f5M" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="c98-5c-sOp"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="dCj-E4-BUS" secondAttribute="trailing" constant="20" id="cas-2q-As0"/>
+                            <constraint firstItem="k8B-Gb-hk9" firstAttribute="width" secondItem="hbR-VJ-J4z" secondAttribute="width" id="gIX-8J-EhT"/>
+                            <constraint firstItem="hbR-VJ-J4z" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="oZs-zE-aiB"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="A9c-Rl-f5M" secondAttribute="trailing" constant="20" id="tBy-ZR-wuC"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="counterLabel" destination="A9c-Rl-f5M" id="jnR-k0-Em7"/>
+                        <outlet property="decrementButton" destination="hbR-VJ-J4z" id="c2Y-lQ-Jtk"/>
+                        <outlet property="historyTextView" destination="dCj-E4-BUS" id="7yb-Ae-Vma"/>
                         <outlet property="incrementButton" destination="k8B-Gb-hk9" id="PCW-1z-ihA"/>
+                        <outlet property="resetButton" destination="LQE-sI-xW7" id="NgD-Yb-rPS"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
@@ -61,11 +113,23 @@
         </scene>
     </scenes>
     <resources>
+        <image name="gobackward" catalog="system" width="119" height="128"/>
+        <image name="minus" catalog="system" width="128" height="26"/>
+        <image name="plus" catalog="system" width="128" height="113"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
-        <systemColor name="systemGreenColor">
-            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.53333333333333333" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.55294117647058827" blue="0.15686274509803921" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.2196078431372549" blue="0.23529411764705882" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
